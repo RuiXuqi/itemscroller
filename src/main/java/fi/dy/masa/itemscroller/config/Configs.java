@@ -13,6 +13,9 @@ import malilib.input.KeyBindSettings;
 import malilib.overlay.message.MessageOutput;
 import fi.dy.masa.itemscroller.Reference;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Configs
 {
     public static final int CURRENT_VERSION = 1;
@@ -88,7 +91,7 @@ public class Configs
     {
         public static final StringListConfig CRAFTING_SCREENS   = new StringListConfig("craftingScreens", ImmutableList.of("net.minecraft.client.gui.inventory.GuiCrafting,net.minecraft.inventory.SlotCrafting,0,1-9", "net.minecraft.client.gui.inventory.GuiInventory,net.minecraft.inventory.SlotCrafting,0,1-4"));
         public static final StringListConfig GUI_BLACKLIST      = new StringListConfig("guiBlackList", ImmutableList.of());
-        public static final StringListConfig SLOT_BLACKLIST     = new StringListConfig("slotBlackList", ImmutableList.of());
+        public static final StringListConfig SLOT_BLACKLIST     = new StringListConfig("slotBlackList", ImmutableList.of("p455w0rd.danknull.inventory.slot.SlotDankNull", "p455w0rd.danknull.inventory.slot.SlotDankNullDock", "appeng.client.me.SlotME", "slimeknights.mantle.inventory.SlotWrapper"));
 
         public static final ImmutableList<StringListConfig> OPTIONS = ImmutableList.of(
                 CRAFTING_SCREENS,
@@ -103,4 +106,8 @@ public class Configs
             BaseConfigOptionCategory.normal(Reference.MOD_INFO, "Hotkeys", Hotkeys.HOTKEY_LIST),
             BaseConfigOptionCategory.normal(Reference.MOD_INFO, "Lists",   Lists.OPTIONS)
     );
+
+    // Dummy, to fix a crash with the /dank/null mod's integration for now...
+    @Deprecated
+    public static final Set<String> SLOT_BLACKLIST = new HashSet<>();
 }

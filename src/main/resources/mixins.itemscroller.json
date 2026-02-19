@@ -1,16 +1,14 @@
 {
-	"required": true,
 	"package": "fi.dy.masa.itemscroller.mixin",
+	"required": true,
+	"refmap": "mixins.itemscroller.refmap.json",
+	"target": "@env(DEFAULT)",
+	"minVersion": "0.8.5",
 	"compatibilityLevel": "JAVA_8",
-	"minVersion": "0.8",
 	"client": [
 		"IMixinGuiContainer",
-		"IMixinSlot",
 		"MixinContainer",
-		"MixinEntityRenderer",
-		"MixinGuiMerchant",
-		"MixinGuiScreen",
-		"MixinInventoryEffectRenderer"
+		"MixinGuiMerchant"
 	],
 	"injectors": {
 		"defaultRequire": 1

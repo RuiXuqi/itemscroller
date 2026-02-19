@@ -6,7 +6,6 @@ import net.minecraft.inventory.ClickType;
 import net.minecraft.inventory.Slot;
 
 import fi.dy.masa.itemscroller.mixin.IMixinGuiContainer;
-import fi.dy.masa.itemscroller.mixin.IMixinSlot;
 
 public class AccessorUtils
 {
@@ -27,6 +26,6 @@ public class AccessorUtils
 
     public static int getSlotIndex(Slot slot)
     {
-        return ((IMixinSlot) slot).getSlotIndex();
+        return slot.getSlotIndex();
     }
 }
